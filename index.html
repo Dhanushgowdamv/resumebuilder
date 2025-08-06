@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="header-info">
+                        <h1>Resume Builder</h1>
+                        <p>Create your professional resume</p>
+                    </div>
+                    <div class="header-actions">
+                        <button id="previewBtn" class="btn btn-secondary">
+                            <span class="icon">👁</span>
+                            Preview
+                        </button>
+                        <button id="downloadBtn" class="btn btn-primary">
+                            <span class="icon">⬇</span>
+                            Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content container">
+            <div class="grid">
+                <!-- Navigation Sidebar -->
+                <aside class="sidebar">
+                    <div class="card">
+                        <h3>Sections</h3>
+                        <nav class="nav-sections">
+                            <button class="nav-item active" data-section="template">
+                                <span class="nav-icon">🎨</span>
+                                Template
+                            </button>
+                            <button class="nav-item" data-section="personal">
+                                <span class="nav-icon">👤</span>
+                                Personal Info
+                            </button>
+                            <button class="nav-item" data-section="experience">
+                                <span class="nav-icon">💼</span>
+                                Experience
+                            </button>
+                            <button class="nav-item" data-section="education">
+                                <span class="nav-icon">🎓</span>
+                                Education
+                            </button>
+                            <button class="nav-item" data-section="skills">
+                                <span class="nav-icon">⚡</span>
+                                Skills
+                            </button>
+                            <button class="nav-item" data-section="projects">
+                                <span class="nav-icon">🚀</span>
+                                Projects
+                            </button>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Content Area -->
+                <section class="content-area">
+                    <div class="card content-card">
+                        <!-- Template Selection -->
+                        <div id="template-section" class="section active">
+                            <h2>Choose Template</h2>
+                            <div class="template-grid">
+                                <div class="template-card" data-template="classic">
+                                    <div class="template-preview">📄</div>
+                                    <h3>Classic</h3>
+                                    <p>Traditional professional layout</p>
+                                </div>
+                                <div class="template-card" data-template="modern">
+                                    <div class="template-preview">📄</div>
+                                    <h3>Modern</h3>
+                                    <p>Clean and contemporary design</p>
+                                </div>
+                                <div class="template-card" data-template="creative">
+                                    <div class="template-preview">📄</div>
+                                    <h3>Creative</h3>
+                                    <p>Unique and eye-catching style</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Personal Information -->
+                        <div id="personal-section" class="section">
+                            <h2>Personal Information</h2>
+                            
+                            <!-- Profile Photo -->
+                            <div class="form-group">
+                                <label>Profile Photo</label>
+                                <div class="photo-upload">
+                                    <div id="photoPreview" class="photo-preview">
+                                        <span>No Photo</span>
+                                    </div>
+                                    <div class="photo-controls">
+                                        <input type="file" id="photoInput" accept="image/*" class="file-input">
+                                        <button id="removePhoto" class="btn btn-destructive btn-sm" style="display: none;">×</button>
+                                        <p class="help-text">Upload a professional photo (JPG, PNG)</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="fullName">Full Name</label>
+                                    <input type="text" id="fullName" placeholder="John Doe">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" placeholder="john@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone</label>
+                                    <input type="text" id="phone" placeholder="+1 (555) 123-4567">
+                                </div>
+                                <div class="form-group">
+                                    <label for="location">Location</label>
+                                    <input type="text" id="location" placeholder="New York, NY">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="portfolio">Portfolio/Website</label>
+                                    <input type="text" id="portfolio" placeholder="https://johndoe.com">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="summary">Professional Summary</label>
+                                    <textarea id="summary" rows="4" placeholder="Brief professional summary highlighting your key skills and experience..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Experience Section -->
+                        <div id="experience-section" class="section">
+                            <div class="section-header">
+                                <h2>Work Experience</h2>
+                                <button id="addExperience" class="btn btn-primary">
+                                    <span class="icon">+</span>
+                                    Add Experience
+                                </button>
+                            </div>
+                            <div id="experienceList" class="item-list">
+                                <div class="empty-state">
+                                    <p>No work experience added yet. Click "Add Experience" to get started.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Education Section -->
+                        <div id="education-section" class="section">
+                            <div class="section-header">
+                                <h2>Education</h2>
+                                <button id="addEducation" class="btn btn-primary">
+                                    <span class="icon">+</span>
+                                    Add Education
+                                </button>
+                            </div>
+                            <div id="educationList" class="item-list">
+                                <div class="empty-state">
+                                    <p>No education added yet. Click "Add Education" to get started.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skills Section -->
+                        <div id="skills-section" class="section">
+                            <div class="section-header">
+                                <h2>Skills</h2>
+                                <button id="addSkill" class="btn btn-primary">
+                                    <span class="icon">+</span>
+                                    Add Skill Category
+                                </button>
+                            </div>
+                            <div id="skillsList" class="item-list">
+                                <div class="empty-state">
+                                    <p>No skills added yet. Click "Add Skill Category" to get started.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Projects Section -->
+                        <div id="projects-section" class="section">
+                            <div class="section-header">
+                                <h2>Projects</h2>
+                                <button id="addProject" class="btn btn-primary">
+                                    <span class="icon">+</span>
+                                    Add Project
+                                </button>
+                            </div>
+                            <div id="projectsList" class="item-list">
+                                <div class="empty-state">
+                                    <p>No projects added yet. Click "Add Project" to get started.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Preview Modal -->
+        <div id="previewModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Resume Preview</h2>
+                    <div class="modal-actions">
+                        <button id="editResume" class="btn btn-secondary">
+                            <span class="icon">✏</span>
+                            Edit Resume
+                        </button>
+                        <button id="downloadPDF" class="btn btn-primary">
+                            <span class="icon">⬇</span>
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+                <div id="resumePreview" class="resume-preview"></div>
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
